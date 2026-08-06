@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diabetes Insight AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page-shell result-shell">
+    <section class="result-card">
+      {% if prediction==1 %}
+        <div class="result-icon danger-icon">⚠️</div>
+        <h1>Prediction: <span class="danger-text">You may be at risk for diabetes.</span></h1>
+        <img class="result-image" src="{{ url_for('static', filename='diabetes.webp') }}" alt="Diabetes illustration">
+        <p class="result-caption">Please consult a healthcare professional for further guidance.</p>
+      {% elif prediction==0 %}
+        <div class="result-icon safe-icon">✅</div>
+        <h1>Prediction: <span class="safe-text">You appear to be at low risk for diabetes.</span></h1>
+        <img class="result-image" src="{{ url_for('static', filename='no-diabetes.webp') }}" alt="Healthy illustration">
+        <p class="result-caption">Stay consistent with healthy habits and regular checkups.</p>
+      {% endif %}
+      <a href="{{ url_for('home') }}" class="secondary-link">Back to assessment</a>
+    </section>
+
+    <footer class="footer">Developed by Rishita Ranjan</footer>
+  </div>
+</body>
+</html>

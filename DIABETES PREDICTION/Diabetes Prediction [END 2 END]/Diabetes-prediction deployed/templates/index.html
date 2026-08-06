@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html >
+<!--From https://codepen.io/frytyler/pen/EGdtg-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diabetes Insight AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+
+
+<body>
+  <div class="page-shell">
+    <header class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Machine Learning • Early Risk Screening</p>
+        <h1>Diabetes Insight AI</h1>
+        <p class="hero-description">Enter the patient details below to receive a quick and professional diabetes risk assessment.</p>
+      </div>
+      <div class="hero-badge">AI-Powered Prediction</div>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <h2>Patient Metrics</h2>
+          <p>Fill in the medical indicators to generate your prediction.</p>
+        </div>
+
+        <form action="{{ url_for('predict') }}" method="post" class="prediction-form">
+          <div class="input-grid">
+            <label>
+              <span>Pregnancies</span>
+              <input class="form-input" type="text" name="pregnancies" placeholder="e.g. 0">
+            </label>
+            <label>
+              <span>Glucose (mg/dL)</span>
+              <input class="form-input" type="text" name="glucose" placeholder="e.g. 80">
+            </label>
+            <label>
+              <span>Blood Pressure (mmHg)</span>
+              <input class="form-input" type="text" name="bloodpressure" placeholder="e.g. 80">
+            </label>
+            <label>
+              <span>Skin Thickness (mm)</span>
+              <input class="form-input" type="text" name="skinthickness" placeholder="e.g. 20">
+            </label>
+            <label>
+              <span>Insulin Level</span>
+              <input class="form-input" type="text" name="insulin" placeholder="e.g. 80">
+            </label>
+            <label>
+              <span>BMI</span>
+              <input class="form-input" type="text" name="bmi" placeholder="e.g. 23.1">
+            </label>
+            <label>
+              <span>Diabetes Pedigree Function</span>
+              <input class="form-input" type="text" name="dpf" placeholder="e.g. 0.52">
+            </label>
+            <label>
+              <span>Age (years)</span>
+              <input class="form-input" type="text" name="age" placeholder="e.g. 34">
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Predict Risk</button>
+        </form>
+      </section>
+
+      <aside class="panel info-panel">
+        <h3>Model Insights</h3>
+        <ul class="feature-list">
+          <li>Assesses key medical indicators</li>
+          <li>Uses a trained machine learning model</li>
+          <li>Supports early awareness and monitoring</li>
+        </ul>
+        <p class="note">This experience is intended for educational and preliminary screening use only.</p>
+      </aside>
+    </main>
+
+    <footer class="footer">Developed by Rishita Ranjan</footer>
+  </div>
+</body>
+</html>
